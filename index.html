@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBrasil Lite</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; text-align: center; }
+        header { background-color: #cc0000; padding: 15px 0; font-weight: bold; font-size: 1.4rem; }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; }
+        
+        /* Card e Mídia */
+        .card { background-color: #111; border-radius: 15px; padding: 15px; border: 1px solid #222; margin-bottom: 20px; }
+        .media-box { width: 100%; height: 350px; background-color: #050505; border-radius: 10px; overflow: hidden; position: relative; }
+        .capa-img { width: 100%; height: 100%; object-fit: cover; }
+        .video-iframe { display: none; width: 100%; height: 100%; border: none; }
+
+        /* Textos e Sinopse */
+        .info-container { text-align: left; margin-top: 15px; }
+        .titulo-principal { font-size: 1.3rem; font-weight: bold; margin-bottom: 5px; }
+        .detalhes { font-size: 0.8rem; color: #888; margin-bottom: 10px; }
+        .sinopse-texto { font-size: 0.95rem; color: #ccc; line-height: 1.4; border-left: 3px solid #f00; padding-left: 12px; }
+
+        /* Botoes */
+        .area-botoes { display: flex; gap: 10px; margin-top: 15px; }
+        .btn { flex: 1; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
+        .btn-play { background-color: #f00; color: #fff; }
+        .btn-down { background-color: #111; color: #2ecc71; border: 1px solid #2ecc71; }
+        
+        .btn-fechar { display: none; background: #333; color: #fff; width: 100%; padding: 10px; border-radius: 8px; margin-bottom: 10px; border: none; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>🎬 CineBrasil Lite</header>
+
+    <div class="container">
+        <h2>🏁 Animação</h2>
+        
+        <div class="card">
+            <button class="btn-fechar" id="btnFechar" onclick="fecharVideo()">✕ Sair do Player</button>
+            
+            <div class="media-box" id="box">
+                <img src="dragonball.jpg" alt="Dragon Ball" class="capa-img" id="capa">
+                <iframe class="video-iframe" id="player" data-src="https://myvidplay.com/e/qyg7ydgnehyj" allowfullscreen></iframe>
+            </div>
+
+            <div id="conteudo">
+                <div class="info-container">
+                    <div class="titulo-principal">Dragon Ball</div>
+                    <div class="detalhes">Série de TV | 1986–1989 | 12+ | 25 min</div>
+                    <div class="sinopse-texto">
+                        Gokû, um lutador com cauda de macaco, procura uma variedade de personagens estranhos em busca das Dragon Balls, um conjunto de cristais que podem dar a quem usa o que quiser.
+                    </div>
+                </div>
+
+                <div class="area-botoes">
+                    <button class="btn btn-play" onclick="playVideo()">▶ ASSISTIR</button>
+                    <a href="https://myvidplay.com/d/qyg7ydgnehyj" target="_blank" class="btn btn-down">⬇ DOWNLOAD</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>CineBrasil Lite © 2026</footer>
+
+    <script>
+        const video = document.getElementById('player');
+        const capa = document.getElementById('capa');
+        const box = document.getElementById('box');
+        const btnF = document.getElementById('btnFechar');
+        const cont = document.getElementById('conteudo');
+
+        function playVideo() {
+            if (!video.src) video.src = video.dataset.src;
+            capa.style.display = 'none';
+            cont.style.display = 'none';
+            video.style.display = 'block';
+            btnF.style.display = 'block';
+            box.style.height = "280px"; 
+        }
+
+        function fecharVideo() {
+            video.style.display = 'none';
+            video.src = ""; 
+            capa.style.display = 'block';
+            cont.style.display = 'block';
+            btnF.style.display = 'none';
+            box.style.height = "350px";
+        }
+    </script>
+
+</body>
+</html>            cont.style.display = 'block';
+            btnF.style.display = 'none';
+            box.style.height = "350px"; // Volta altura original da capa
+        }
+    </script>
+
+</body>
+</html>
